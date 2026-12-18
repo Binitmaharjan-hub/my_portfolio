@@ -15,10 +15,9 @@ spec:
     spec:
       containers:
         - name: my-portfolio-container
-          image: binitmaharjan/portfolio:6
+          image: binitmaharjan/portfolio:7
           ports:
             - containerPort: 8080
-
 ---
 apiVersion: v1
 kind: Service
@@ -32,3 +31,6 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 8080
+  template:
+    spec:
+      containers: []
