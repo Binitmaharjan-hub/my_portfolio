@@ -44,14 +44,14 @@ jobs:
 
       - name: Update image in YAML file
         run: |
-          sed -i "s|image: .*|image: ${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.sha }}|" /home/binit-maharjan/Downloads/portfolio/k8s_portfolio/deployment.yaml
+          sed -i "s|image: .*|image: ${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.sha }}|" k8s_portfolio/deployment.yaml
 
 
       - name: Commit and push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add /home/binit-maharjan/Downloads/portfolio/k8s_portfolio/deployment.yaml
+          git add k8s_portfolio/deployment.yaml
           git commit -m "Update Docker image to ${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.sha }}"
           git push origin main
     
