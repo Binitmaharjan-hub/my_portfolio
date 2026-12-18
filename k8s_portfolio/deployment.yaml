@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: my-portfolio-container
-          image: binitmaharjan/portfolio:11
+          image: binitmaharjan/portfolio:12
           ports:
             - containerPort: 8080
 ---
