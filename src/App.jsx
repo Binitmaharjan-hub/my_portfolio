@@ -189,7 +189,7 @@ function Skills() {
 
 function Contact() {
   const rows = [
-    ["Email", `mailto:${profile.email}`, profile.email],
+    ["Email", `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`, profile.email],
     ["GitHub", profile.github, profile.github.replace("https://", "")],
     ["LinkedIn", profile.linkedin, profile.linkedin.replace("https://www.", "").replace(/\/$/, "")],
   ];
