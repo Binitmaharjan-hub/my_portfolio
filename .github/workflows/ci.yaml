@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: variables
     needs: build_and_push
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -51,7 +51,7 @@ jobs:
 
       - name: Update image in YAML file
         run: |
-          yq -i '(.spec.template.spec.containers[] | select(.name == "my-portfolio-container").image) = "${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.run_number }}"' k8s_portfolio/deployment.yaml
+          yq -i 'if .kind == "Deployment" then (.spec.template.spec.containers[] | select(.name == "my-portfolio-container").image) = "${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.run_number }}" else . end' k8s_portfolio/deployment.yaml
 
       - name: Commit and push changes
         run: |
