@@ -49,8 +49,7 @@ jobs:
 
       - name: Update image in YAML file
         run: |
-          sed -i "s|image: .*|image: ${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.run_number }}|" k8s_portfolio/deployment.yaml
-
+          yq -i '(.spec.template.spec.containers[] | select(.name == "my-portfolio-container").image) = "${{ secrets.DOCKER_USERNAME }}/portfolio:${{ github.run_number }}"' k8s_portfolio/deployment.yaml
 
       - name: Commit and push changes
         run: |
