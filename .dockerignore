@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules
+dist
+build
+
+# Git and repository metadata
+.git
+.gitignore
+.github
+
+# Local environment files
+.env
+.env.*
+*.local
+
+# Logs and test artifacts
+*.log
+coverage
+.nyc_output
+
+# Editor and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docker files
+Dockerfile*
+.dockerignore
+
+# Caches
+.vite
