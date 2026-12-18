@@ -5,9 +5,15 @@
 :root {
   --bg: #edf0f3; --surface: #f8f9fb; --ink: #101a2b; --muted: #4b586b;
   --accent: #1f4fd8; --on-accent: #ffffff; --line: #c9d0da;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1522; --surface: #141d2e; --ink: #e6ebf2; --muted: #9aa7bc;
+  --accent: #8fadff; --on-accent: #0e1522; --line: #26324a;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #0e1522; --surface: #141d2e; --ink: #e6ebf2; --muted: #9aa7bc;
     --accent: #8fadff; --on-accent: #0e1522; --line: #26324a;
     color-scheme: dark;

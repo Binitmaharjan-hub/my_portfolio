@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile, pipeline, flagship, projects, more, skills } from "./data";
 
 const links = ["Home", "About", "Projects", "Skills", "Contact"];
@@ -32,20 +32,30 @@ function Kind({ children }) {
   );
 }
 
-function Nav() {
+function Nav({ theme, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg">
       <div className="mx-auto flex min-h-[60px] max-w-5xl flex-wrap items-center justify-between gap-4 px-6">
         <a href="#home" className="font-display text-lg font-bold">{profile.name}</a>
-        <nav aria-label="Primary">
-          <ul className="flex flex-wrap gap-1">
-            {links.map((l) => (
-              <li key={l}>
-                <a href={`#${l.toLowerCase()}`} className="block rounded-md px-3 py-2 font-medium hover:bg-surface">{l}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex flex-wrap items-center gap-2">
+          <nav aria-label="Primary">
+            <ul className="flex flex-wrap gap-1">
+              {links.map((l) => (
+                <li key={l}>
+                  <a href={`#${l.toLowerCase()}`} className="block rounded-md px-3 py-2 font-medium hover:bg-surface">{l}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="rounded-md border border-line px-3 py-2 font-medium hover:bg-surface"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? "Light mode" : "Dark mode"}
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -93,6 +103,7 @@ function Hero() {
         <a href="#projects" className={`${btn} bg-accent text-on-accent`}>See projects</a>
         <a href="#contact" className={`${btn} text-accent`}>Get in touch</a>
         <a href={profile.github} rel="noopener" className={`${btn} text-accent`}>GitHub</a>
+        <a href={profile.linkedin} rel="noopener" className={`${btn} text-accent`}>LinkedIn</a>
       </div>
       <Pipeline />
     </Section>
@@ -191,12 +202,31 @@ function Contact() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  function toggleTheme() {
+    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+  }
+
+  function saveTheme(nextTheme) {
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("portfolio-theme", nextTheme);
+  }
+
+  useEffect(() => {
+    saveTheme(theme);
+  }, [theme]);
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">
         Skip to content
       </a>
-      <Nav />
+      <Nav theme={theme} onToggleTheme={toggleTheme} />
       <main id="main">
         <Hero /><About /><Projects /><Skills /><Contact />
       </main>
