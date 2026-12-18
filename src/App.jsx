@@ -97,13 +97,22 @@ function Hero() {
   const btn = "rounded-lg border-[1.5px] border-accent px-5 py-3 font-semibold";
   return (
     <Section id="home" className="py-16 md:py-20">
-      <h1 className="max-w-[15ch] text-[clamp(2.4rem,6.4vw,4.6rem)] font-bold">{profile.headline}</h1>
-      <p className="my-6 max-w-[56ch] text-xl text-muted">{profile.intro}</p>
-      <div className="flex flex-wrap gap-3">
-        <a href="#projects" className={`${btn} bg-accent text-on-accent`}>See projects</a>
-        <a href="#contact" className={`${btn} text-accent`}>Get in touch</a>
-        <a href={profile.github} rel="noopener" className={`${btn} text-accent`}>GitHub</a>
-        <a href={profile.linkedin} rel="noopener" className={`${btn} text-accent`}>LinkedIn</a>
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.9fr)]">
+        <div>
+          <h1 className="max-w-[15ch] text-[clamp(2.4rem,6.4vw,4.6rem)] font-bold">{profile.headline}</h1>
+          <p className="my-6 max-w-[56ch] text-xl text-muted">{profile.intro}</p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#projects" className={`${btn} bg-accent text-on-accent`}>See projects</a>
+            <a href="#contact" className={`${btn} text-accent`}>Get in touch</a>
+            <a href={profile.github} rel="noopener" className={`${btn} text-accent`}>GitHub</a>
+            <a href={profile.linkedin} rel="noopener" className={`${btn} text-accent`}>LinkedIn</a>
+          </div>
+        </div>
+        <img
+          src="/profile-photo.jpeg"
+          alt={`Portrait of ${profile.name}`}
+          className="mx-auto aspect-square w-full max-w-[22rem] rounded-full border-4 border-accent bg-surface object-cover object-[50%_25%] shadow-xl"
+        />
       </div>
       <Pipeline />
     </Section>
