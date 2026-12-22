@@ -1,11 +1,37 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile, pipeline, flagship, projects, more, skills } from "./data";
 
 const links = ["Home", "About", "Projects", "Skills", "Contact"];
 
 function Section({ id, title, children, className = "py-16 md:py-24" }) {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (!("IntersectionObserver" in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+        observer.unobserve(section);
+      }
+    }, { threshold: 0.08 });
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id={id} className={`border-b border-line ${className}`}>
+    <section
+      ref={sectionRef}
+      id={id}
+      className={`section-reveal ${isVisible ? "is-visible" : ""} border-b border-line ${className}`}
+    >
       <div className="mx-auto max-w-5xl px-6">
         {title && <h2 className="mb-7 text-3xl font-bold md:text-4xl">{title}</h2>}
         {children}
@@ -42,7 +68,7 @@ function Nav({ theme, onToggleTheme }) {
             <ul className="flex flex-wrap gap-1">
               {links.map((l) => (
                 <li key={l}>
-                  <a href={`#${l.toLowerCase()}`} className="block rounded-md px-3 py-2 font-medium hover:bg-surface">{l}</a>
+                  <a href={`#${l.toLowerCase()}`} className="line-draw block rounded-md px-3 py-2 font-medium transition-colors duration-200 hover:bg-surface">{l}</a>
                 </li>
               ))}
             </ul>
@@ -50,7 +76,7 @@ function Nav({ theme, onToggleTheme }) {
           <button
             type="button"
             onClick={onToggleTheme}
-            className="rounded-md border border-line px-3 py-2 font-medium hover:bg-surface"
+            className="rounded-md border border-line px-3 py-2 font-medium transition-colors duration-200 hover:bg-surface"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? "Light mode" : "Dark mode"}
@@ -76,7 +102,7 @@ function Pipeline() {
               type="button"
               aria-pressed={active === i}
               onClick={() => setActive(i)}
-              className="relative z-10 flex w-full items-center gap-4 py-1.5 text-left font-semibold md:flex-col md:gap-2.5 md:text-center"
+              className="relative z-10 flex w-full items-center gap-4 py-1.5 text-left font-semibold transition-colors duration-200 hover:text-accent md:flex-col md:gap-2.5 md:text-center"
             >
               <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 bg-bg transition-colors ${active === i ? "border-accent" : "border-line"}`}>
                 <span className={`h-3 w-3 rounded-full transition-colors ${active === i ? "bg-accent" : "bg-line"}`} />
@@ -94,7 +120,7 @@ function Pipeline() {
 }
 
 function Hero() {
-  const btn = "rounded-lg border-[1.5px] border-accent px-5 py-3 font-semibold";
+  const btn = "rounded-lg border-[1.5px] border-accent px-5 py-3 font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md";
   return (
     <Section id="home" className="py-16 md:py-20">
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.9fr)]">
@@ -106,12 +132,13 @@ function Hero() {
             <a href="#contact" className={`${btn} text-accent`}>Get in touch</a>
             <a href={profile.github} rel="noopener" className={`${btn} text-accent`}>GitHub</a>
             <a href={profile.linkedin} rel="noopener" className={`${btn} text-accent`}>LinkedIn</a>
+            <a href="/Binit_Maharjan_CV.pdf" download="Binit_Maharjan_CV.pdf" className={`${btn} text-accent`}>Download CV</a>
           </div>
         </div>
         <img
           src="/profile-photo.jpeg"
           alt={`Portrait of ${profile.name}`}
-          className="mx-auto aspect-square w-full max-w-[22rem] rounded-full border-4 border-accent bg-surface object-cover object-[50%_25%] shadow-xl"
+          className="mx-auto aspect-square w-full max-w-[22rem] rounded-full border-4 border-accent bg-surface object-cover object-[50%_25%] shadow-xl transition-transform duration-500 hover:scale-[1.03]"
         />
       </div>
       <Pipeline />
@@ -141,18 +168,18 @@ function About() {
 function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <article className="mb-6 rounded-xl border border-line bg-surface p-6 md:p-8">
+      <article className="mb-6 rounded-xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8">
         <Kind>{flagship.kind}</Kind>
         <h3 className="mb-3 mt-2 text-3xl font-bold">{flagship.title}</h3>
         {flagship.body.map((p) => <p key={p} className="mb-3 max-w-[66ch]">{p}</p>)}
         <Tech items={flagship.tech} />
         <p className="mt-3 text-[0.95rem]">
-          <a href={profile.github} rel="noopener" className="text-accent underline">More on GitHub</a>
+          <a href={profile.github} rel="noopener" className="line-draw text-accent">More on GitHub</a>
         </p>
       </article>
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.title} className="border-t-2 border-ink pb-2 pt-5">
+          <article key={p.title} className="border-t-2 border-ink pb-2 pt-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent">
             <Kind>{p.kind}</Kind>
             <h3 className="mb-2 mt-2 text-xl font-bold">{p.title}</h3>
             <p className="mb-3 text-muted">{p.body}</p>
@@ -177,7 +204,7 @@ function Skills() {
     <Section id="skills" title="Skills">
       <div className="grid gap-x-12 md:grid-cols-2">
         {skills.map(([t, d]) => (
-          <div key={t} className="border-t border-line py-4">
+          <div key={t} className="border-t border-line py-4 transition-colors duration-200 hover:border-accent">
             <h3 className="mb-1.5 text-lg font-bold">{t}</h3>
             <p className="text-muted">{d}</p>
           </div>
@@ -200,9 +227,9 @@ function Contact() {
       </p>
       <ul className="mt-6 max-w-lg border-b border-line">
         {rows.map(([label, href, text]) => (
-          <li key={label} className="flex flex-wrap justify-between gap-4 border-t border-line py-3.5">
+          <li key={label} className="flex flex-wrap justify-between gap-4 border-t border-line py-3.5 transition-colors duration-200 hover:bg-surface">
             <span>{label}</span>
-            <a href={href} rel="noopener" className="break-all text-accent underline">{text}</a>
+            <a href={href} rel="noopener" className="line-draw inline-block break-all text-accent">{text}</a>
           </li>
         ))}
       </ul>

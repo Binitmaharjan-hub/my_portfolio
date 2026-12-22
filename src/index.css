@@ -23,7 +23,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { @apply bg-bg font-body text-[1.0625rem] leading-relaxed text-ink; margin: 0; }
 h1, h2, h3 { @apply font-display tracking-tight; line-height: 1.1; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.line-draw { position: relative; }
+.line-draw::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.line-draw:hover::after,
+.line-draw:focus-visible::after { transform: scaleX(1); }
+.section-reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.section-reveal.is-visible { opacity: 1; transform: translateY(0); }
+body { transition: background-color 250ms ease, color 250ms ease; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .section-reveal { opacity: 1; transform: none; }
 }
